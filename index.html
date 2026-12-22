@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learnia &amp; Co · Build it, switch it on · Blocks, gears and motor toys from Delhi</title>
+<meta name="description" content="Learnia & Co, New Seelampur, Delhi. Manufacturers of educational items, blocks and toys.">
+<!-- Brief. Business: maker of educational items, blocks and toys. Personality: clever, bright, exact.
+     One idea: the instruction booklet: graph paper, numbered steps, and a model that really works at the end.
+     Signature: a motor giant wheel built piece by piece on scroll, then a gear puzzle the visitor builds. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Lexend:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f6fb;--grid:#dfe5f3;--ink:#141b3c;--soft:#4f5979;--red:#e23b2e;--blue:#1d5ccf;--yellow:#f7b718;--green:#168a52;--d:"Outfit",system-ui,sans-serif;--b:"Lexend",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{color:var(--ink);font:300 16px/1.65 var(--b);-webkit-font-smoothing:antialiased;overflow-x:clip;background:var(--paper) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/32px 32px;position:relative}
+body::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/32px 32px}
+h1,h2,h3{font-family:var(--d);font-weight:800;line-height:1;letter-spacing:-.025em}
+h2{font-size:clamp(36px,5.6vw,76px)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1240px;margin:auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:14px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 5px 0 #000b2455;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #000b2455}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #000b2455}
+.btn.y{background:var(--yellow);color:var(--ink);box-shadow:0 5px 0 #b98406}
+header{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,3vw,40px);background:#f4f6fbeb;backdrop-filter:blur(10px);border-bottom:1px solid var(--grid)}
+.logo{font:800 25px/1 var(--d);color:var(--red);text-decoration:none;white-space:nowrap}
+.logo span{color:var(--blue)}
+nav{display:flex;gap:28px;font-weight:400}
+nav a{text-decoration:none}
+nav a:hover{color:var(--red)}
+.bag{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--yellow);font-weight:600;white-space:nowrap}
+.bag b{background:var(--ink);color:#fff;border-radius:8px;min-width:24px;font-size:13px;line-height:24px}
+/* hero */
+.hero{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:20px;padding:92px clamp(16px,5vw,80px) 40px}
+.hero h1{font-size:clamp(52px,6.2vw,104px)}
+.hero h1 span{white-space:nowrap}
+.hero h1 span{display:block}
+.hero h1 span:nth-child(2){color:var(--blue)}
+.hero h1 span:nth-child(3){color:var(--red)}
+.hero p{margin:24px 0 30px;max-width:42ch;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+.spin{width:100%;max-height:80svh;aspect-ratio:10/9;object-fit:contain;mix-blend-mode:multiply;display:block}
+/* build film */
+#build{height:700vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+canvas#film{position:absolute;right:1vw;top:50%;translate:0 -46%;width:min(68vw,104vh);height:auto;aspect-ratio:10/9}
+.book{position:absolute;left:clamp(16px,5vw,80px);top:50%;translate:0 -50%;width:min(30vw,400px);background:#fff;border:2px solid var(--ink);border-radius:22px;box-shadow:10px 10px 0 var(--ink);padding:26px 28px}
+.book .num{font:800 84px/1 var(--d);color:var(--red)}
+.book .of{font-weight:600;color:var(--soft);margin-left:8px}
+.book h3{font-size:34px;margin:8px 0 10px}
+.book p{color:var(--soft);min-height:5em}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.parts i{font-style:normal;font-size:13px;font-weight:600;background:var(--paper);border-radius:8px;padding:4px 10px}
+.ticks{display:flex;gap:6px;margin-top:20px}
+.ticks i{height:7px;flex:1;border-radius:4px;background:var(--grid)}
+.ticks i.on{background:var(--blue)}
+/* puzzle */
+#play{background:var(--ink);color:#fff;padding:110px 0}
+#play .lead{color:#c0c8e6;max-width:56ch;margin-top:16px}
+.tasks{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 18px}
+.tasks button{min-height:48px;padding:6px 18px;border-radius:12px;border:2px solid #47548a;font-weight:600;text-align:left}
+.tasks button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.tasks button.done::after{content:" ✓";color:var(--green)}
+.bench{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:22px;align-items:stretch}
+.board{background:#1f2954 radial-gradient(circle,#3c4a85 3px,transparent 3.5px) 0 0/32px 32px;border-radius:22px;display:grid;align-items:center}
+.board svg{width:100%;height:auto;display:block}
+.panel{background:#fff;color:var(--ink);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.adds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.adds button{border-radius:12px;background:var(--paper);min-height:76px;font-weight:600;font-size:14px;line-height:1.3}
+.adds button:hover:not(:disabled){background:var(--yellow)}
+.adds b{display:block;font:800 26px var(--d)}
+.tools{display:flex;gap:8px}
+.tools button{flex:1;min-height:46px;border-radius:12px;border:2px solid var(--ink);font-weight:600}
+.tools button.run{background:var(--ink);color:#fff}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.read div{border-top:3px solid var(--ink);padding-top:8px;font-size:13px}
+.read b{display:block;font:800 30px/1.1 var(--d)}
+.say{min-height:5em;font-weight:600}
+/* sets */
+#sets{padding:120px 0}
+.explorer{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;margin-top:44px;align-items:start}
+.list{display:flex;flex-direction:column;gap:8px}
+.list button{display:flex;align-items:center;gap:14px;text-align:left;padding:10px 14px;border-radius:14px;background:#fff;border:2px solid transparent;font-weight:600}
+.list button img{width:74px;height:56px;object-fit:contain;flex:none}
+.list button[aria-selected=true]{border-color:var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.show{background:#fff;border:2px solid var(--ink);border-radius:26px;overflow:hidden}
+.show .pic{background:var(--tint);aspect-ratio:16/10;display:grid;place-items:center}
+.show .pic img{width:92%;height:92%;object-fit:contain;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.86);opacity:0}}
+.show .info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;padding:26px 30px;align-items:end}
+.show h3{font-size:clamp(28px,3vw,40px);margin-bottom:8px}
+.show p{color:var(--soft);max-width:52ch}
+.note{font-size:13px;color:var(--soft);margin-top:20px}
+/* skills */
+#learn{padding:0 0 120px}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;margin-top:40px}
+.skills div{border-top:2px solid var(--ink);padding:24px 0 30px}
+.skills h3{font-size:30px;margin-bottom:8px}
+.skills p{color:var(--soft);max-width:44ch}
+/* bulk */
+#bulk{background:var(--yellow);padding:110px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+form{display:grid;gap:12px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:22px;box-shadow:10px 10px 0 var(--ink);padding:28px}
+input,select,textarea{font:inherit;width:100%;min-height:50px;border:2px solid var(--grid);border-radius:12px;padding:10px 14px;background:#fff;color:var(--ink)}
+footer{background:var(--ink);color:#fff;padding:80px 0 60px;overflow:hidden}
+.giant{font:800 clamp(64px,19.5vw,290px)/.85 var(--d);letter-spacing:-.045em;text-align:center;margin-top:60px}
+.giant span:nth-child(odd){color:var(--red)}.giant span:nth-child(even){color:var(--yellow)}
+/* drawer, player, toast */
+.drawer{position:fixed;inset:0 0 0 auto;width:min(410px,100%);background:#fff;z-index:50;transform:translateX(105%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s;display:flex;flex-direction:column;padding:22px;box-shadow:-30px 0 60px #0a14322e}
+.drawer.open{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.items{flex:1;overflow:auto;margin:14px 0}
+.item{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--grid)}
+.item img{width:72px;height:54px;object-fit:contain}
+.item button{width:34px;height:34px;border-radius:8px;border:2px solid var(--grid)}
+#player{position:fixed;inset:0;z-index:70;background:#141b3cf5;display:grid;place-items:center;padding:20px}
+#player[hidden]{display:none}
+#player video{width:min(100%,95vh);aspect-ratio:10/9;background:#fff;border-radius:20px}
+#shut{position:absolute;top:14px;right:18px;width:48px;height:48px;font-size:32px;color:#fff}
+.toast{position:fixed;left:50%;bottom:22px;translate:-50% 0;background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .25s;width:max-content;max-width:90vw;border:1px solid #fff4}
+.toast.on{opacity:1}
+@media(max-width:900px){
+ nav{display:none}
+ .hero{grid-template-columns:minmax(0,1fr);align-content:start;gap:6px;padding-top:90px}
+ .hero h1{font-size:clamp(50px,15vw,90px)}
+ .hero p{margin:14px 0 18px}
+ canvas#film{right:auto;left:50%;translate:-50% 0;top:max(74px,calc(37svh - 47vw));width:min(104vw,66svh)}
+ .book{left:12px;right:12px;width:auto;top:auto;bottom:14px;translate:none;padding:14px 18px;box-shadow:6px 6px 0 var(--ink)}
+ .book .num{font-size:34px}.book h3{font-size:22px;margin:2px 0 4px}.book p{font-size:14px;line-height:1.45;min-height:4.4em}.parts{display:none}.ticks{margin-top:10px}
+ .bench,.explorer,.two,.skills,.show .info{grid-template-columns:minmax(0,1fr)}
+ .list{flex-direction:row;overflow-x:auto;padding:0 6px 10px 0}
+ .list button{flex-direction:column;flex:0 0 128px;text-align:center;font-size:13px;gap:4px}
+ .list button[aria-selected=true]{box-shadow:none}
+ .show .pic{aspect-ratio:4/3}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#build{height:auto}.stage{position:relative;height:100svh}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#top">LEARNIA <span>&amp; CO.</span></a>
+  <nav><a href="#build">Watch it build</a><a href="#play">Gear puzzle</a><a href="#sets">Sets</a><a href="#bulk">Schools &amp; shops</a></nav>
+  <button class="bag" id="bagBtn">Enquiry list <b id="count">0</b></button>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div>
+    <h1><span>Build it.</span><span>Switch it on.</span><span>Get it.</span></h1>
+    <p>Blocks, gears and motors that a child puts together, then watches move. Made by Learnia &amp; Co. in New Seelampur, Delhi.</p>
+    <div class="row"><a class="btn" href="#build">See it being built</a><a class="btn y" href="#sets">Pick a set</a></div>
+  </div>
+  <video class="spin" src="loop.mp4" poster="img/wheel.webp" autoplay muted loop playsinline aria-label="A toy giant wheel turned by a motor and three gears"></video>
+</section>
+
+<section id="build">
+  <div class="stage">
+    <canvas id="film" width="1200" height="1080" role="img" aria-label="A giant wheel being built from blocks, beams, gears and a motor as you scroll"></canvas>
+    <div class="book" aria-live="polite">
+      <div><span class="num" id="num">1</span><span class="of">of 7</span></div>
+      <h3 id="title">The base</h3>
+      <p id="text">Every model starts on a flat board. Four corner blocks mark it out.</p>
+      <div class="parts" id="parts"></div>
+      <div class="ticks" id="ticks"></div>
+      <button class="btn y" id="watch" style="width:100%;margin-top:16px;min-height:44px">▶ Play the build as a video</button>
+    </div>
+  </div>
+</section>
+
+<section id="play">
+  <div class="wrap">
+    <h2>Now you build<br>the gear train.</h2>
+    <p class="lead">The red gear sits on the motor. Add gears after it and see what the last one does. Pick a challenge.</p>
+    <div class="tasks" id="tasks">
+      <button data-t="0" aria-pressed="true">1. Turn the flag the other way</button>
+      <button data-t="1">2. Same way as the motor, but faster</button>
+      <button data-t="2">3. Same way as the motor, at half speed</button>
+    </div>
+    <div class="bench">
+      <div class="board"><svg id="gears" viewBox="0 0 760 460" role="img" aria-label="Your gear train"></svg></div>
+      <div class="panel">
+        <div class="adds" id="adds"><button data-n="8">Add<b>Small</b>8 teeth</button><button data-n="14">Add<b>Medium</b>14 teeth</button><button data-n="24">Add<b>Large</b>24 teeth</button></div>
+        <div class="tools"><button id="undo">Remove last</button><button id="reset">Start again</button><button class="run" id="run">Stop motor</button></div>
+        <div class="read"><div>Last gear turns<b id="dir">↻</b></div><div>Its speed<b id="spd">×1.00</b></div></div>
+        <p class="say" id="say" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sets">
+  <div class="wrap">
+    <h2>Six sets on<br>the table.</h2>
+    <div class="explorer">
+      <div class="list" id="list" role="tablist" aria-label="Sets"></div>
+      <div class="show" id="show" role="tabpanel"></div>
+    </div>
+    <p class="note">Demo catalogue: pictures are 3D concept renders. Set names, contents and ages are examples until Learnia confirms its own range.</p>
+  </div>
+</section>
+
+<section id="learn">
+  <div class="wrap">
+    <h2>What stays<br>after play.</h2>
+    <div class="skills">
+      <div><h3 style="color:var(--red)">Cause and effect</h3><p>Switch on the motor and the wheel answers. A child can follow the movement gear by gear.</p></div>
+      <div><h3 style="color:var(--blue)">Planning</h3><p>The stand goes up before the wheel, the wheel before the riders. Order matters.</p></div>
+      <div><h3 style="color:var(--green)">Hand control</h3><p>Seating a beam, a gear or a block takes patient, two-handed work.</p></div>
+      <div><h3 style="color:#a86f00">Number sense</h3><p>Count the teeth on two gears and the change in speed stops being a mystery.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="bulk">
+  <div class="wrap two">
+    <div>
+      <h2>Ordering for a school or a shop?</h2>
+      <p style="margin-top:20px;max-width:44ch">Learnia &amp; Co. makes educational items, blocks and toys. Tell them what you need and how many, and ask for a quote.</p>
+    </div>
+    <form class="card" id="bulkForm">
+      <input name="org" placeholder="School or shop name" aria-label="School or shop name" required>
+      <input name="city" placeholder="City" aria-label="City" required>
+      <select name="type" aria-label="What you need"><option>Motor and gear sets</option><option>Building blocks</option><option>Early learning items</option><option>A mixed order</option></select>
+      <textarea name="note" rows="3" placeholder="Quantity and anything else" aria-label="Quantity and anything else"></textarea>
+      <button class="btn" type="submit">Send bulk enquiry</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap two">
+    <div><h3 style="font-size:30px">Visit or write</h3><p style="margin-top:12px;color:#c0c8e6">Opposite the Metro Station, New Seelampur,<br>Delhi 110053</p></div>
+    <div class="row"><a class="btn y" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=New+Seelampur+Metro+Station+Delhi">Open in Maps</a></div>
+  </div>
+  <p class="giant" aria-label="Learnia"><span>L</span><span>E</span><span>A</span><span>R</span><span>N</span><span>I</span><span>A</span></p>
+</footer>
+
+<aside class="drawer" id="drawer" aria-label="Enquiry list">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:28px">Enquiry list</h3><button id="close" aria-label="Close" style="font-size:28px;width:44px;height:44px">×</button></div>
+  <div class="items" id="items"></div>
+  <form id="sendForm">
+    <input name="name" placeholder="Your name" aria-label="Your name" required>
+    <input name="city" placeholder="City" aria-label="City" required>
+    <button class="btn" type="submit">Send on WhatsApp</button>
+  </form>
+</aside>
+<div id="player" role="dialog" aria-label="Video of the giant wheel being built" hidden><button id="shut" aria-label="Close video">×</button><video src="build.mp4" controls playsinline muted preload="none"></video></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const PHONE='';   // WhatsApp number with country code; not yet confirmed from the card
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ---- build film: 165 frames = every second frame of the 330-frame render ---- */
+const cv=$('#film'),cx=cv.getContext('2d'),N=165,DIR=matchMedia('(max-width:900px)').matches?'frames-m/':'frames/',im=[];
+const STEPS=[ // [first film frame, title, text, parts]
+ [1,'The base','Every model starts on a flat board. Four corner blocks mark it out.',['Base board','4 blocks']],
+ [24,'The stand','Two legs meet at the top, and a cross bar stops them spreading.',['2 foot blocks','2 long beams','Cross bar','Axle']],
+ [76,'The wheel','Eight spokes go into the hub, then eight coloured beams close the rim.',['Hub','8 spokes','8 rim beams']],
+ [144,'The riders','Eight cabins hang from pins, so they stay upright as the wheel turns.',['8 cabins','8 pins','8 riders']],
+ [166,'The gears','Three gears, teeth to teeth. The big one shares the axle with the wheel.',['Large gear','Middle gear','Small gear']],
+ [194,'The motor','The motor slides in under the small gear.',['Motor box','Switch','Blocks','Flag']],
+ [232,'Switch on','Small gear turns fast, big gear turns slow, and the wheel goes round.',['8, 12 and 18 teeth']]];
+$('#ticks').innerHTML=STEPS.map(()=>'<i></i>').join('');
+let target=0,shown=0,step=-1,ticking=false;
+function load(i){if(im[i])return;const g=new Image();g.onload=()=>{if(i===Math.round(shown))paint()};g.src=DIR+String(i+1).padStart(3,'0')+'.webp';im[i]=g}
+function paint(){
+  let i=Math.round(shown);while(i>0&&!(im[i]&&im[i].complete&&im[i].naturalWidth))i--;
+  const g=im[i];if(g&&g.naturalWidth){cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(g,0,0,cv.width,cv.height)}
+  const f=Math.round(shown)*2+1;let k=0;STEPS.forEach((s,n)=>{if(f>=s[0])k=n});
+  if(k!==step){step=k;$('#num').textContent=k+1;$('#title').textContent=STEPS[k][1];$('#text').textContent=STEPS[k][2];
+    $('#parts').innerHTML=STEPS[k][3].map(p=>`<i>${p}</i>`).join('');$$('#ticks i').forEach((t,n)=>t.classList.toggle('on',n<=k))}
+}
+function ease(){const d=target-shown;shown+=Math.abs(d)<.5?d:d*.14;paint();if(shown!==target)requestAnimationFrame(ease);else ticking=false}
+function onScroll(){
+  const r=$('#build').getBoundingClientRect();
+  const p=reduce?1:Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+  target=p*(N-1);
+  if(reduce){shown=target;paint()}else if(!ticking){ticking=true;requestAnimationFrame(ease)}
+}
+new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();
+  if(reduce){load(N-1);return} for(let i=0;i<N;i+=6)load(i); setTimeout(()=>{for(let i=0;i<N;i++)load(i)},250)},{rootMargin:'150% 0px'}).observe($('#build'));
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+const hero=$('.spin');if(reduce){hero.removeAttribute('autoplay');hero.pause()}
+const box=$('#player'),vid=box.querySelector('video');
+$('#watch').onclick=()=>{box.hidden=false;vid.currentTime=0;vid.play().catch(()=>{});$('#shut').focus()};
+const shut=()=>{box.hidden=true;vid.pause()};$('#shut').onclick=shut;
+
+/* ---- gear puzzle ---- */
+const NS='http://www.w3.org/2000/svg',svg=$('#gears'),M=7,MOTOR=12;
+const COL=['#e23b2e','#f7b718','#3f7ae6','#27b06a','#f4741c','#9a7be8','#12a5b8'];
+function path(n){const rp=M*n/2,ro=rp+M*.85,rr=rp-M*1.05,s=2*Math.PI/n;let d='';
+  for(let k=0;k<n;k++)[[-.34,rr],[-.27,rp-M*.2],[-.15,ro],[.15,ro],[.27,rp-M*.2],[.34,rr],[.5,rr]].forEach(([f,r],j)=>{const a=k*s+f*s;d+=(k||j?'L':'M')+(r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)});
+  return d+'Z'}
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+// find a free spot that meshes with the last gear
+function spot(chain,n){
+  const p=chain[chain.length-1],dist=M*(p.n+n)/2+1,R=M*n/2+M;
+  for(const deg of [0,-30,30,-60,60,-90,90,-120,120,-150,150,180]){
+    const th=deg*Math.PI/180,x=p.x+dist*Math.cos(th),y=p.y+dist*Math.sin(th);
+    if(x-R<6||x+R>754||y-R<6||y+R>454)continue;
+    if(chain.slice(0,-1).some(g=>Math.hypot(g.x-x,g.y-y)<R+M*g.n/2+M+6))continue;
+    const s0=2*Math.PI/p.n,u=(((th-p.phi)/s0)%1+1)%1;
+    return {n,x,y,phi:th+Math.PI-(.5-u)*2*Math.PI/n,ratio:-p.ratio*p.n/n};
+  }
+  return null;
+}
+let chain,task=0,angle=0,on=!reduce,visible=false,running=false,last=0;
+const TASKS=[g=>g<0, g=>g>1.001, g=>Math.abs(g-.5)<.001];
+const HINT=['Each new pair of teeth flips the direction.','Direction: count the gears. Speed: compare only the first and last teeth.','12 teeth driving 24 is half speed. The gear in the middle only fixes the direction.'];
+function reset(){chain=[{n:MOTOR,x:90,y:240,phi:0,ratio:1}];draw()}
+function draw(){
+  svg.innerHTML='';
+  chain.forEach((g,i)=>{
+    g.el=el('g',{},svg);el('path',{d:path(g.n),fill:COL[i%COL.length]},g.el);
+    el('circle',{r:Math.max(9,M*g.n*.17),fill:'#141b3c',opacity:.22},g.el);el('circle',{r:6,fill:'#141b3c'},g.el);
+    if(g.n>12)el('circle',{cx:M*g.n*.3,r:5,fill:'#fff'},g.el);
+  });
+  const m=chain[0];el('text',{x:m.x,y:m.y+M*m.n/2+28,fill:'#c0c8e6','text-anchor':'middle','font-size':14},svg).textContent='Motor';
+  const z=chain[chain.length-1];
+  if(chain.length>1){el('path',{d:`M${z.x} ${z.y}v-46l30 10-30 10`,fill:'#fff',stroke:'#fff','stroke-width':3,'stroke-linejoin':'round'},svg)}
+  paint2();report();
+}
+function paint2(){chain.forEach(g=>g.el.setAttribute('transform',`translate(${g.x} ${g.y}) rotate(${(g.phi+g.ratio*angle)*180/Math.PI})`))}
+function report(){
+  const z=chain[chain.length-1],r=z.ratio;
+  $('#dir').textContent=r>0?'↻ clockwise':'↺ other way';
+  $('#spd').textContent='×'+Math.abs(r).toFixed(2);
+  const won=chain.length>1&&TASKS[task](r);
+  if(won)$$('#tasks button')[task].classList.add('done');
+  $('#say').textContent=won?'Solved. '+HINT[task]:chain.length===1?'Add your first gear.':'Not yet. Try another gear.';
+  $('#say').style.color=won?'var(--green)':'var(--ink)';
+  $('#undo').disabled=chain.length===1;
+  $$('#adds button').forEach(b=>b.disabled=chain.length>=7||!spot(chain,+b.dataset.n));
+}
+function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;angle+=1.4*dt;paint2();if(on&&visible)requestAnimationFrame(tick);else running=false}
+function go(){if(!running&&on&&visible){running=true;last=performance.now();requestAnimationFrame(tick)}}
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;go()}).observe(svg);
+$('#adds').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=spot(chain,+b.dataset.n);if(g){chain.push(g);draw()}};
+$('#undo').onclick=()=>{if(chain.length>1){chain.pop();draw()}};
+$('#reset').onclick=reset;
+$('#run').onclick=()=>{on=!on;$('#run').textContent=on?'Stop motor':'Start motor';go()};
+if(!on)$('#run').textContent='Start motor';
+$('#tasks').onclick=e=>{const b=e.target.closest('button');if(!b)return;task=+b.dataset.t;$$('#tasks button').forEach(x=>x.setAttribute('aria-pressed',x===b));reset()};
+reset();
+
+/* ---- sets ---- */
+const P=[
+ {id:'wheel',n:'Motor Giant Wheel',d:'The model in the film: stand, wheel, eight cabins, three gears and a motor.',a:'7+',t:'#e7eefc'},
+ {id:'gears',n:'Gear Wall',d:'Four gears on an upright panel. Turn one and watch the others answer.',a:'3+',t:'#fdeecb'},
+ {id:'buggy',n:'Motor Buggy',d:'Build the chassis, fit the wheels and gears, then let it run.',a:'6+',t:'#fbe1de'},
+ {id:'windmill',n:'Windmill',d:'Stack the tower and let a small gear train carry the turn to the blades.',a:'5+',t:'#dff1e8'},
+ {id:'blocks',n:'Building Blocks',d:'Chunky bricks in bright colours for towers, walls and houses.',a:'3+',t:'#ebe5f8'},
+ {id:'counting',n:'Counting Frame',d:'Beads on rods for counting, adding and colour sorting.',a:'3+',t:'#fdeecb'}];
+const cart={};let cur='wheel';
+$('#list').innerHTML=P.map(p=>`<button role="tab" data-id="${p.id}" aria-selected="false"><img src="img/${p.id}.webp" alt="" loading="lazy"><span>${p.n}</span></button>`).join('');
+function show(id){
+  cur=id;const p=P.find(x=>x.id===id);
+  $$('#list button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===id));
+  $('#show').innerHTML=`<div class="pic" style="--tint:${p.t}"><img src="img/${id}.webp" alt="${p.n}, 3D concept render"></div><div class="info"><div><h3>${p.n}</h3><p>${p.d}</p><p style="margin-top:8px;font-weight:600;color:var(--ink)">Ages ${p.a} · Price on enquiry</p></div><button class="btn" id="add">Add to enquiry</button></div>`;
+}
+$('#list').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.id)};
+function renderCart(){
+  const ids=Object.keys(cart);$('#count').textContent=ids.reduce((s,i)=>s+cart[i],0);
+  $('#items').innerHTML=ids.length?ids.map(i=>`<div class="item"><img src="img/${i}.webp" alt=""><div><b>${P.find(x=>x.id===i).n}</b><br><small>Price on enquiry</small></div><div><button data-q="-1" data-id="${i}" aria-label="Fewer">−</button> ${cart[i]} <button data-q="1" data-id="${i}" aria-label="More">+</button></div></div>`).join(''):'<p>Your list is empty. Add a set and send it in one message.</p>';
+}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove('on'),3200)}
+$('#show').onclick=e=>{if(!e.target.closest('#add'))return;cart[cur]=(cart[cur]||0)+1;renderCart();toast('Added to your enquiry list')};
+$('#items').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const i=b.dataset.id;cart[i]+=+b.dataset.q;if(cart[i]<1)delete cart[i];renderCart()};
+const drawer=$('#drawer');
+$('#bagBtn').onclick=()=>{drawer.classList.add('open');setTimeout(()=>$('#close').focus(),50)};
+$('#close').onclick=()=>{drawer.classList.remove('open');$('#bagBtn').focus()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){drawer.classList.remove('open');shut()}});
+function send(msg){
+  if(!PHONE){navigator.clipboard?.writeText(msg).catch(()=>{});toast('Demo: WhatsApp number not added yet. Your message was copied.');return}
+  open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg),'_blank','noopener');
+}
+$('#sendForm').onsubmit=e=>{e.preventDefault();const ids=Object.keys(cart);if(!ids.length){toast('Add a set first');return}const f=new FormData(e.target);
+  send(`Hello Learnia & Co, I am ${f.get('name')} from ${f.get('city')}. Please share prices for:\n`+ids.map(i=>`• ${P.find(p=>p.id===i).n} × ${cart[i]}`).join('\n'))};
+$('#bulkForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);send(`Bulk enquiry from ${f.get('org')}, ${f.get('city')}.\nNeed: ${f.get('type')}\n${f.get('note')||''}`)};
+show('wheel');renderCart();
+</script>
+</body>
+</html>
